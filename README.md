@@ -41,10 +41,40 @@ All numbers are on the held-out test set, which is used once, after every choice
 
 | Model | Test macro-F1 | Test accuracy | F1 pos | F1 neu | F1 neg | F1 q |
 |---|---:|---:|---:|---:|---:|---:|
-| TF-IDF + LogReg | 0.590 | 0.668 | 0.52 | 0.71 | 0.73 | 0.40 |
-| WangchanBERTa (fine-tuned) | *training on Kaggle* | | | | | |
+| TF-IDF + LogReg (baseline) | 0.590 | 0.668 | 0.52 | 0.71 | 0.73 | 0.40 |
+| **WangchanBERTa fine-tuned (PyTorch fp32)** | **0.674** | **0.758** | 0.55 | 0.80 | 0.81 | 0.53 |
+| WangchanBERTa as int8 ONNX (what the API serves) | 0.658 | 0.753 | 0.52 | 0.80 | 0.80 | 0.51 |
 
-Error analysis (most common mistakes, confident mistakes): [docs/error_analysis.md](docs/error_analysis.md).
+![Test F1 per class](docs/model_comparison.png)
+
+Fine-tuning lifts macro-F1 by **+0.084** and accuracy by **+9 points** over the baseline. The `q` (question) class gains the most (F1 0.40 to 0.53), even though it has only 468 training examples.
+
+**Learning-rate sweep** (3 epochs, batch 32, T4 GPU, about 7 minutes per run). The learning rate is chosen on validation only:
+
+| Learning rate | Val macro-F1 | Test macro-F1 |
+|---|---:|---:|
+| 2e-5 | 0.588 | 0.604 |
+| 3e-5 | 0.610 | 0.647 |
+| **5e-5 (chosen)** | **0.633** | **0.674** |
+
+**Serving trade-off** (int8 ONNX vs the fp32 PyTorch model):
+
+| | PyTorch fp32 | ONNX int8 |
+|---|---:|---:|
+| Model size | 421 MB | 108 MB |
+| Latency, 1 text, 2-core Colab CPU | 140 ms | 58 ms |
+| Latency, 1 text, Apple M2 CPU | | 8.6 ms |
+| Test macro-F1 | 0.674 | 0.658 |
+| Same prediction as fp32 | | 93.9% of texts |
+
+What I learned:
+
+- **The pre-trained model is worth it, but it is not magic.** Error drops from 33% to 24%. Most of the remaining mistakes are between `pos`/`neg` and `neu` (86% of errors, see the confusion matrices below). Mild opinions are hard, and the labels themselves are noisy: in [docs/error_analysis.md](docs/error_analysis.md), a complaint that airport staff are rude is labelled `pos`, and *"บาร์บีก้อนเละอ่ะ 😑"* is labelled `neu`.
+- **The best learning rate is the largest one I tried.** Validation macro-F1 rises at every step from 2e-5 to 5e-5, so the true optimum may be higher, or may need more epochs. That is the next experiment, not a conclusion.
+- **Quantization has a measurable price.** int8 makes the model 4x smaller and 2.4x faster on CPU but costs 0.016 macro-F1, and changes 6% of predictions (163 texts). Those are mostly texts where the model was already unsure: their median fp32 confidence is 0.55, against 0.89 for the predictions that did not change. For a sentiment dashboard that is a good trade; for a decision about one customer it might not be. `thai-sentiment-export --no-quantize` keeps fp32.
+- **The tokenizer can break silently.** WangchanBERTa needs spaces written as `<_>`. On Colab, a protobuf version mismatch made the tokenizer fail to load. The training notebook now checks that the tokenizer loads before it trains anything, and the export step checks that the token ids match on 500 texts.
+
+![Confusion matrices](docs/confusion_matrices.png)
 
 ## How it works
 
@@ -54,7 +84,7 @@ Error analysis (most common mistakes, confident mistakes): [docs/error_analysis.
 
 **Compute.** Fine-tuning runs on a free Kaggle or Colab T4 GPU: [kaggle/train_wangchanberta.ipynb](kaggle/train_wangchanberta.ipynb) clones this repo, runs the same CLI commands, tries three learning rates, and zips the results. The laptop only runs the baseline, the tests and the API.
 
-**Serving** ([export_onnx.py](src/thai_sentiment/export_onnx.py), [predictor.py](src/thai_sentiment/predictor.py)). The best checkpoint is exported to ONNX and quantized to int8, which cuts it from 421 MB to about 107 MB. The export script checks that the ONNX model and PyTorch agree on 500 test texts before the model is used. The same check confirms that the lightweight `tokenizers` library gives exactly the same token ids as `transformers`, so the API needs only `onnxruntime` and `tokenizers`.
+**Serving** ([export_onnx.py](src/thai_sentiment/export_onnx.py), [predictor.py](src/thai_sentiment/predictor.py)). The best checkpoint is exported to ONNX and quantized to int8 (421 MB to 108 MB). Before the model is used, the export script compares the ONNX model with PyTorch on 500 test texts. The same check confirms that the lightweight `tokenizers` library gives exactly the same token ids as `transformers`, so the API needs only `onnxruntime` and `tokenizers`.
 
 ## API
 

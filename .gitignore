@@ -22,3 +22,4 @@ results.zip
 # Large models live on the Hugging Face Hub; only the small baseline is committed.
 models/*
 !models/baseline.joblib
+reports/mlflow.db

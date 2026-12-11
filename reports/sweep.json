@@ -1,0 +1,23 @@
+{
+  "chosen_lr": "5e-5",
+  "runs": {
+    "2e-5": {
+      "val_macro_f1": 0.5882,
+      "test_macro_f1": 0.6044,
+      "test_accuracy": 0.7196,
+      "train_minutes": 6.8
+    },
+    "3e-5": {
+      "val_macro_f1": 0.6103,
+      "test_macro_f1": 0.6467,
+      "test_accuracy": 0.7376,
+      "train_minutes": 7.0
+    },
+    "5e-5": {
+      "val_macro_f1": 0.6334,
+      "test_macro_f1": 0.6739,
+      "test_accuracy": 0.7578,
+      "train_minutes": 7.4
+    }
+  }
+}

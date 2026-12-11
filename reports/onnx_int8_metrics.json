@@ -1,0 +1,63 @@
+{
+  "model": "wangchanberta-onnx-int8",
+  "test": {
+    "accuracy": 0.7529,
+    "macro_f1": 0.6582,
+    "per_class": {
+      "pos": {
+        "precision": 0.6366,
+        "recall": 0.4435,
+        "f1": 0.5228,
+        "support": 478
+      },
+      "neu": {
+        "precision": 0.754,
+        "recall": 0.852,
+        "f1": 0.8,
+        "support": 1453
+      },
+      "neg": {
+        "precision": 0.8081,
+        "recall": 0.7892,
+        "f1": 0.7985,
+        "support": 683
+      },
+      "q": {
+        "precision": 0.7586,
+        "recall": 0.386,
+        "f1": 0.5116,
+        "support": 57
+      }
+    },
+    "confusion_matrix": [
+      [
+        212,
+        242,
+        24,
+        0
+      ],
+      [
+        107,
+        1238,
+        102,
+        6
+      ],
+      [
+        13,
+        130,
+        539,
+        1
+      ],
+      [
+        1,
+        32,
+        2,
+        22
+      ]
+    ]
+  },
+  "agreement_with_fp32": 0.939,
+  "ms_per_text_single": 8.59,
+  "ms_per_text_batch32": 27.74,
+  "device": "Apple M2 CPU"
+}

@@ -134,7 +134,8 @@ def error_analysis(results: dict) -> str:
             f"- The fine-tuned model fixes **{len(fixed)}** texts the baseline gets wrong.",
             f"- It gets **{len(broke)}** texts wrong that the baseline gets right.",
             "",
-            "Examples it fixes (often negation, sarcasm or words the TF-IDF vocabulary never saw):",
+            "Texts it fixes, most confident first. Many use slang, stretched spellings or brand names "
+            "the TF-IDF vocabulary handles poorly:",
             "",
             _rows(fixed.sort_values("confidence", ascending=False), 10, ["confidence"]),
             "",

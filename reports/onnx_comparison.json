@@ -1,0 +1,12 @@
+{
+  "n_texts": 500,
+  "same_token_ids": 500,
+  "agreement": 0.924,
+  "torch_fp32_macro_f1": 0.704,
+  "onnx_macro_f1": 0.6971,
+  "torch_fp32_ms_per_text": 139.96,
+  "onnx_ms_per_text": 57.72,
+  "torch_fp32_mb": 421.0,
+  "onnx_mb": 107.6,
+  "cpu_count": 2
+}

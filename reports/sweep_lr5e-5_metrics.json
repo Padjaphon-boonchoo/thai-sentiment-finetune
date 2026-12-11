@@ -1,0 +1,76 @@
+{
+  "model": "airesearch/wangchanberta-base-att-spm-uncased",
+  "run_name": "wangchanberta-base-att-spm-uncased-lr5e-05-ep3",
+  "params": {
+    "model": "airesearch/wangchanberta-base-att-spm-uncased",
+    "epochs": 3.0,
+    "lr": 5e-05,
+    "batch_size": 32,
+    "max_length": 128,
+    "warmup_ratio": 0.1,
+    "weight_decay": 0.01,
+    "seed": 42,
+    "limit": null,
+    "max_steps": -1
+  },
+  "val_macro_f1": 0.6334,
+  "test": {
+    "accuracy": 0.7578,
+    "macro_f1": 0.6739,
+    "per_class": {
+      "pos": {
+        "precision": 0.6164,
+        "recall": 0.5042,
+        "f1": 0.5547,
+        "support": 478
+      },
+      "neu": {
+        "precision": 0.7815,
+        "recall": 0.8197,
+        "f1": 0.8001,
+        "support": 1453
+      },
+      "neg": {
+        "precision": 0.7886,
+        "recall": 0.8302,
+        "f1": 0.8088,
+        "support": 683
+      },
+      "q": {
+        "precision": 0.6757,
+        "recall": 0.4386,
+        "f1": 0.5319,
+        "support": 57
+      }
+    },
+    "confusion_matrix": [
+      [
+        241,
+        207,
+        29,
+        1
+      ],
+      [
+        133,
+        1191,
+        121,
+        8
+      ],
+      [
+        16,
+        97,
+        567,
+        3
+      ],
+      [
+        1,
+        29,
+        2,
+        25
+      ]
+    ]
+  },
+  "device": "Tesla T4",
+  "train_minutes": 7.4,
+  "ms_per_text_eval": 1.666
+}
