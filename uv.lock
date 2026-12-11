@@ -4381,7 +4381,7 @@ requires-dist = [
     { name = "onnxruntime", specifier = ">=1.20" },
     { name = "onnxscript", marker = "extra == 'train'", specifier = ">=0.3" },
     { name = "pandas", specifier = ">=2.2" },
-    { name = "protobuf", marker = "extra == 'train'", specifier = ">=4.25" },
+    { name = "protobuf", marker = "extra == 'train'", specifier = ">=7.36" },
     { name = "pyarrow", specifier = ">=15" },
     { name = "pythainlp", specifier = ">=5.0" },
     { name = "requests", specifier = ">=2.31" },
