@@ -52,7 +52,7 @@ Error analysis (most common mistakes, confident mistakes): [docs/error_analysis.
 
 **Fine-tuning** ([train.py](src/thai_sentiment/train.py)). The model is [`airesearch/wangchanberta-base-att-spm-uncased`](https://huggingface.co/airesearch/wangchanberta-base-att-spm-uncased), about 110M parameters, pre-trained on 78 GB of Thai text. Training uses the Hugging Face `Trainer` with fp16, keeps the epoch with the best validation macro-F1, and logs to MLflow. WangchanBERTa expects lower-cased text with spaces written as the token `<_>`. [preprocess.py](src/thai_sentiment/preprocess.py) does this the same way for training and serving.
 
-**Compute.** Fine-tuning runs on a free Kaggle T4 GPU: [kaggle/train_wangchanberta.ipynb](kaggle/train_wangchanberta.ipynb) clones this repo, runs the same CLI commands, tries three learning rates, and zips the results. The laptop only runs the baseline, the tests and the API.
+**Compute.** Fine-tuning runs on a free Kaggle or Colab T4 GPU: [kaggle/train_wangchanberta.ipynb](kaggle/train_wangchanberta.ipynb) clones this repo, runs the same CLI commands, tries three learning rates, and zips the results. The laptop only runs the baseline, the tests and the API.
 
 **Serving** ([export_onnx.py](src/thai_sentiment/export_onnx.py), [predictor.py](src/thai_sentiment/predictor.py)). The best checkpoint is exported to ONNX and quantized to int8, which cuts it from 421 MB to about 107 MB. The export script checks that the ONNX model and PyTorch agree on 500 test texts before the model is used. The same check confirms that the lightweight `tokenizers` library gives exactly the same token ids as `transformers`, so the API needs only `onnxruntime` and `tokenizers`.
 
