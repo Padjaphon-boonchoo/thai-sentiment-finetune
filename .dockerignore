@@ -1,0 +1,12 @@
+.venv
+.git
+data
+mlruns
+mlflow.db
+models/wangchanberta
+models/sweep
+kaggle
+docs
+reports
+tests
+**/__pycache__

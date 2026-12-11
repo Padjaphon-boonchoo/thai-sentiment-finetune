@@ -1,0 +1,64 @@
+{
+  "model": "tfidf-logreg",
+  "params": {
+    "C": 2.0
+  },
+  "val_macro_f1": 0.5791,
+  "test": {
+    "accuracy": 0.6683,
+    "macro_f1": 0.5896,
+    "per_class": {
+      "pos": {
+        "precision": 0.4907,
+        "recall": 0.5523,
+        "f1": 0.5197,
+        "support": 478
+      },
+      "neu": {
+        "precision": 0.772,
+        "recall": 0.6524,
+        "f1": 0.7072,
+        "support": 1453
+      },
+      "neg": {
+        "precision": 0.6876,
+        "recall": 0.7862,
+        "f1": 0.7336,
+        "support": 683
+      },
+      "q": {
+        "precision": 0.2903,
+        "recall": 0.6316,
+        "f1": 0.3978,
+        "support": 57
+      }
+    },
+    "confusion_matrix": [
+      [
+        264,
+        164,
+        44,
+        6
+      ],
+      [
+        236,
+        948,
+        196,
+        73
+      ],
+      [
+        35,
+        102,
+        537,
+        9
+      ],
+      [
+        3,
+        14,
+        4,
+        36
+      ]
+    ]
+  },
+  "ms_per_text_cpu": 0.088
+}

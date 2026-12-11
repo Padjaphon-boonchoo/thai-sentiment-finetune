@@ -1,0 +1,68 @@
+[project]
+name = "thai-sentiment-finetune"
+version = "0.1.0"
+description = "Fine-tuned WangchanBERTa for Thai social-media sentiment, compared with a TF-IDF baseline, served as int8 ONNX with FastAPI"
+readme = "README.md"
+authors = [
+    { name = "Padjaphon Boonchoo", email = "367748504+Padjaphon-boonchoo@users.noreply.github.com" }
+]
+requires-python = ">=3.11"
+dependencies = [
+    "fastapi>=0.115",
+    "joblib>=1.4",
+    "numpy>=1.26",
+    "onnxruntime>=1.20",
+    "pandas>=2.2",
+    "pyarrow>=15",
+    "pythainlp>=5.0",
+    "requests>=2.31",
+    "scikit-learn>=1.5",
+    "tokenizers>=0.21",
+    "uvicorn[standard]>=0.30",
+]
+
+[project.scripts]
+thai-sentiment-data = "thai_sentiment.data:main"
+thai-sentiment-baseline = "thai_sentiment.baseline:main"
+thai-sentiment-train = "thai_sentiment.train:main"
+thai-sentiment-export = "thai_sentiment.export_onnx:main"
+thai-sentiment-report = "thai_sentiment.report:main"
+
+[project.optional-dependencies]
+train = [
+    "accelerate>=1.0",
+    "datasets>=3.0",
+    "mlflow>=2.18",
+    "onnx>=1.16",
+    "onnxscript>=0.3",
+    "protobuf>=4.25",
+    "sentencepiece>=0.2",
+    "torch>=2.4",
+    "transformers>=5.0",
+]
+
+[tool.uv.build-backend]
+module-name = "thai_sentiment"
+
+[build-system]
+requires = ["uv_build>=0.11.21,<0.12.0"]
+build-backend = "uv_build"
+
+[dependency-groups]
+dev = [
+    "httpx>=0.29.0",
+    "matplotlib>=3.11.2",
+    "pytest>=9.2.0",
+    "ruff>=0.17.7",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 120
+target-version = "py312"
+extend-exclude = ["notebooks", "kaggle"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]
