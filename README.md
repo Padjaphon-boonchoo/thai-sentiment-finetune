@@ -90,6 +90,7 @@ What I learned:
 
 ```bash
 uv sync
+uv run thai-sentiment-fetch-model     # fine-tuned int8 ONNX (89 MB) from the v0.1.0 release, SHA-256 checked
 uv run uvicorn thai_sentiment.api:app --reload
 ```
 
@@ -98,7 +99,9 @@ curl -X POST localhost:8000/predict -H 'content-type: application/json' \
   -d '{"texts": ["ร้านนี้อร่อยมาก บริการดีสุดๆ", "รอคิวนานมาก ไม่ประทับใจเลย", "สาขานี้เปิดกี่โมงคะ"]}'
 ```
 
-`GET /health`, `GET /model`, and `POST /predict` (1–64 texts per call). The API loads the ONNX model from `models/onnx/` when it exists, and the committed baseline otherwise. Set `MODEL_BACKEND=baseline|onnx` to choose.
+Labels returned by the fine-tuned model: `pos` 0.98, `neg` 0.99, and `neu` 0.54 for the opening-hours question. That third one is wrong: `q → neu` is the most common mistake for the question class (see [error analysis](docs/error_analysis.md)), which has only 468 training examples.
+
+`GET /health`, `GET /model`, and `POST /predict` (1–64 texts per call). The API loads the ONNX model from `models/onnx/` when it exists, and the committed baseline otherwise. Set `MODEL_BACKEND=baseline|onnx` to choose. The model is also attached to the [v0.1.0 release](https://github.com/Padjaphon-boonchoo/thai-sentiment-finetune/releases/tag/v0.1.0).
 
 Docker:
 
@@ -136,6 +139,7 @@ src/thai_sentiment/
   predictor.py    ONNX and baseline backends behind one interface
   api.py          FastAPI service
   report.py       charts and error analysis
+  fetch_model.py  download the released ONNX model
 kaggle/           GPU training notebook
 tests/            preprocessing, metrics, leakage, API
 ```

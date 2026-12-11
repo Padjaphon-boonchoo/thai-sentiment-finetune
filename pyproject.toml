@@ -27,6 +27,7 @@ thai-sentiment-baseline = "thai_sentiment.baseline:main"
 thai-sentiment-train = "thai_sentiment.train:main"
 thai-sentiment-export = "thai_sentiment.export_onnx:main"
 thai-sentiment-report = "thai_sentiment.report:main"
+thai-sentiment-fetch-model = "thai_sentiment.fetch_model:main"
 
 [project.optional-dependencies]
 train = [
